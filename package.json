@@ -1,0 +1,13 @@
+{
+  "name": "glasstra-monorepo",
+  "private": true,
+  "packageManager": "pnpm@10.0.0",
+  "engines": {
+    "node": ">=22.14"
+  },
+  "scripts": {
+    "build": "pnpm --filter glasstra build",
+    "test": "pnpm --filter glasstra test",
+    "typecheck": "pnpm --filter glasstra typecheck"
+  }
+}

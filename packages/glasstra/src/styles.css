@@ -1,0 +1,103 @@
+/*
+  glasstra/styles.css
+  The engine sets the --g-* custom properties on each element; this file turns them into glass.
+  Styles key off the data-glass attribute, which frameworks such as React never overwrite
+  (they can replace a class list, so the glasstra class is only a convenience hook).
+  Fallback values keep the element presentable before the engine's first frame.
+*/
+
+/* Zero-specificity defaults: any position or transition your own CSS sets wins over these. */
+:where([data-glass]) {
+  position: relative;
+  transition:
+    background 0.25s,
+    border-color 0.25s,
+    color 0.25s,
+    box-shadow 0.25s;
+}
+
+[data-glass] {
+  isolation: isolate;
+  background: var(--g-bg, rgba(255, 255, 255, 0.22));
+  -webkit-backdrop-filter: blur(var(--g-blur, 18px)) saturate(var(--g-sat, 1.2))
+    brightness(var(--g-bright, 1));
+  backdrop-filter: blur(var(--g-blur, 18px)) saturate(var(--g-sat, 1.2))
+    brightness(var(--g-bright, 1));
+  border: 1px solid var(--g-border, rgba(255, 255, 255, 0.35));
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, var(--g-shadow, 0.25)),
+    inset 0 1px 0 rgba(255, 255, 255, var(--g-hi, 0.35)),
+    0 0 0 0.5px var(--g-edge, rgba(0, 0, 0, 0.06));
+  color: var(--g-text, inherit);
+}
+
+/* Specular sheen that follows the pointer; sits behind the element's content. */
+[data-glass]::before,
+[data-glass]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: -1;
+}
+[data-glass]::before {
+  background: radial-gradient(
+    260px circle at var(--g-px, 25%) var(--g-py, 0%),
+    rgba(255, 255, 255, var(--g-hi, 0.35)),
+    transparent 62%
+  );
+}
+
+/* Holographic: an iridescent layer whose hue shifts with the pointer. */
+[data-glass="holographic"]::after {
+  background: conic-gradient(
+    from calc(var(--g-hue, 0) * 1deg),
+    #ff7ad9,
+    #7af0ff,
+    #c4ff7a,
+    #ffd27a,
+    #ff7ad9
+  );
+  mix-blend-mode: overlay;
+  opacity: 0.38;
+}
+
+/* No backdrop-filter support: use an opaque surface so text stays readable. */
+@supports not (
+  (-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))
+) {
+  [data-glass] {
+    background: var(--g-solid-bg, rgba(240, 240, 245, 0.92)) !important;
+    --g-text: var(--g-solid-text) !important;
+    --g-soft: var(--g-solid-text) !important;
+  }
+}
+
+/* The person asked for less transparency. */
+@media (prefers-reduced-transparency: reduce) {
+  [data-glass] {
+    background: var(--g-solid-bg, rgba(240, 240, 245, 0.92)) !important;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    --g-text: var(--g-solid-text) !important;
+    --g-soft: var(--g-solid-text) !important;
+  }
+}
+
+/* The person asked for more contrast: a clearer edge. */
+@media (prefers-contrast: more) {
+  [data-glass] {
+    border-color: color-mix(
+      in srgb,
+      var(--g-text, currentColor) 70%,
+      transparent
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-glass] {
+    transition: none;
+  }
+}
