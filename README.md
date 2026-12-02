@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/glasstra-logo-2.png" alt="Glasstra" width="550" />
+  <img src="./assets/glasstra-logo-2.png" alt="Glasstra Logo" width="550" />
 </p>
 
 <p align="center">
