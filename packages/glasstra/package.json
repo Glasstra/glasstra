@@ -13,13 +13,14 @@
     "typescript"
   ],
   "license": "MIT",
-  "homepage": "https://github.com/YOUR-USER/glasstra#readme",
+  "author": "Cdraig John M. Garcia",
+  "homepage": "https://github.com/cjmgrc/glasstra#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/YOUR-USER/glasstra.git",
+    "url": "git+https://github.com/cjmgrc/glasstra.git",
     "directory": "packages/glasstra"
   },
-  "bugs": "https://github.com/YOUR-USER/glasstra/issues",
+  "bugs": "https://github.com/cjmgrc/glasstra/issues",
   "type": "module",
   "sideEffects": [
     "**/*.css"
