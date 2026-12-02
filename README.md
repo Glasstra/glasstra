@@ -1,6 +1,22 @@
-# Glasstra
+<p align="center">
+  <img src="./assets/glasstra-logo-2.png" alt="Glasstra" width="550" />
+</p>
 
-**Adaptive glass for the UI you already have.**
+<p align="center">
+  <strong>Adaptive glass for the UI you already have.</strong>
+</p>
+
+<p align="center">
+  <a href="https://www.npmjs.com/package/glasstra">
+    <img src="https://img.shields.io/npm/v/glasstra.svg" alt="npm version" />
+  </a>
+  <a href="https://www.npmjs.com/package/glasstra">
+    <img src="https://img.shields.io/npm/types/glasstra.svg" alt="types" />
+  </a>
+  <a href="./LICENSE">
+    <img src="https://img.shields.io/npm/l/glasstra.svg" alt="license" />
+  </a>
+</p>
 
 Glasstra is a TypeScript-first, framework-agnostic engine that turns ordinary buttons, cards, navbars and modals into glass that responds to what is behind them. Instead of one fixed glassmorphism recipe, it treats glass as a material: it measures the backdrop under each element and tunes blur, tint, border, highlight and text color so the glass stays readable and consistent on any background.
 
@@ -9,23 +25,27 @@ Glasstra is a TypeScript-first, framework-agnostic engine that turns ordinary bu
 [![license](https://img.shields.io/npm/l/glasstra.svg)](./LICENSE)
 
 ```ts
-import 'glasstra/styles.css';
-import { Glasstra } from 'glasstra';
+import "glasstra/styles.css";
+import { Glasstra } from "glasstra";
 
-Glasstra.theme({ '.card': 'frosted', 'nav': 'liquid', 'button.primary': 'smoked' });
+Glasstra.theme({
+  ".card": "frosted",
+  nav: "liquid",
+  "button.primary": "smoked",
+});
 ```
 
 That one call turns every matching element in your existing UI into adaptive glass. You don't rebuild components or change your markup.
 
 ## How it adapts
 
-| Over this backdrop | Glasstra does this |
-| --- | --- |
-| Dark | Brighter border and highlight, lighter tint |
-| Bright | More tint, stronger shadow, dark text |
-| Busy or textured | More blur |
-| Colorful | Pulls the tint toward the dominant color and adjusts saturation |
-| Anything | Raises the tint until text reaches 4.5:1 contrast (WCAG AA) |
+| Over this backdrop | Glasstra does this                                              |
+| ------------------ | --------------------------------------------------------------- |
+| Dark               | Brighter border and highlight, lighter tint                     |
+| Bright             | More tint, stronger shadow, dark text                           |
+| Busy or textured   | More blur                                                       |
+| Colorful           | Pulls the tint toward the dominant color and adjusts saturation |
+| Anything           | Raises the tint until text reaches 4.5:1 contrast (WCAG AA)     |
 
 The engine works in four separate stages: **detect** the backdrop, **analyze** it, **compute** the material values, and **render** them as CSS custom properties that a small stylesheet turns into glass.
 
@@ -54,7 +74,7 @@ There are three steps: import the stylesheet, give the engine a backdrop to read
 Once, in your app's entry file:
 
 ```ts
-import 'glasstra/styles.css';
+import "glasstra/styles.css";
 ```
 
 ### 2. Give it a backdrop
@@ -77,15 +97,15 @@ Pick one of these. They can be mixed.
 **Theme existing UI by CSS selector (recommended).** No markup changes:
 
 ```ts
-import { Glasstra } from 'glasstra';
+import { Glasstra } from "glasstra";
 
 Glasstra.theme(
   {
-    '.card': 'frosted',
-    'header.site-nav': { material: 'liquid', intensity: 1.2 },
-    'button.primary': 'smoked',
+    ".card": "frosted",
+    "header.site-nav": { material: "liquid", intensity: 1.2 },
+    "button.primary": "smoked",
   },
-  { source: '#backdrop' }, // defaults for every rule (optional)
+  { source: "#backdrop" }, // defaults for every rule (optional)
 );
 ```
 
@@ -104,22 +124,27 @@ Glasstra.auto();
 **JavaScript and TypeScript:**
 
 ```ts
-import { Glasstra, type GlassOptions } from 'glasstra';
+import { Glasstra, type GlassOptions } from "glasstra";
 
-const options: GlassOptions = { material: 'crystal', intensity: 1, blur: 1, adapt: 1 };
-const el = document.querySelector<HTMLElement>('.card');
+const options: GlassOptions = {
+  material: "crystal",
+  intensity: 1,
+  blur: 1,
+  adapt: 1,
+};
+const el = document.querySelector<HTMLElement>(".card");
 if (el) Glasstra.apply(el, options);
 ```
 
 **React:**
 
 ```tsx
-import 'glasstra/styles.css';
-import { Glass } from 'glasstra/react';
+import "glasstra/styles.css";
+import { Glass } from "glasstra/react";
 
 <Glass material="liquid" adapt={0.8} className="card">
   <h2>Your existing content</h2>
-</Glass>
+</Glass>;
 ```
 
 ### Frameworks
@@ -131,31 +156,34 @@ import { Glass } from 'glasstra/react';
 - **No build step:** load it from a CDN after the package is published:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glasstra@0.1/dist/styles.css">
+<link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/glasstra@0.1/dist/styles.css"
+/>
 <script type="module">
-  import { Glasstra } from 'https://cdn.jsdelivr.net/npm/glasstra@0.1/+esm';
-  Glasstra.theme({ '.card': 'frosted' }, { source: '#backdrop' });
+  import { Glasstra } from "https://cdn.jsdelivr.net/npm/glasstra@0.1/+esm";
+  Glasstra.theme({ ".card": "frosted" }, { source: "#backdrop" });
 </script>
 ```
 
 ## Materials and options
 
-| Material | Character |
-| --- | --- |
-| `frosted` | Milky and diffused |
-| `liquid` | Thin, bright, saturated |
-| `crystal` | Sharp and clear |
-| `smoked` | Dark with heavy tint |
+| Material      | Character                                     |
+| ------------- | --------------------------------------------- |
+| `frosted`     | Milky and diffused                            |
+| `liquid`      | Thin, bright, saturated                       |
+| `crystal`     | Sharp and clear                               |
+| `smoked`      | Dark with heavy tint                          |
 | `holographic` | Shifting iridescence that follows the pointer |
-| `soft` | Wide, gentle blur |
+| `soft`        | Wide, gentle blur                             |
 
-| Option | HTML attribute | Range | Default | Meaning |
-| --- | --- | --- | --- | --- |
-| `material` | `data-glass` | see above | `frosted` | The glass material |
-| `intensity` | `data-glass-intensity` | 0 to 2 | 1 | Tint strength |
-| `blur` | `data-glass-blur` | 0 to 4 | 1 | Blur multiplier |
-| `adapt` | `data-glass-adapt` | 0 to 1 | 1 | 0 keeps the material fixed, 1 adapts fully |
-| `source` | `data-glass-source` | element or selector | nearest stage | The canvas, image or video to sample |
+| Option      | HTML attribute         | Range               | Default       | Meaning                                    |
+| ----------- | ---------------------- | ------------------- | ------------- | ------------------------------------------ |
+| `material`  | `data-glass`           | see above           | `frosted`     | The glass material                         |
+| `intensity` | `data-glass-intensity` | 0 to 2              | 1             | Tint strength                              |
+| `blur`      | `data-glass-blur`      | 0 to 4              | 1             | Blur multiplier                            |
+| `adapt`     | `data-glass-adapt`     | 0 to 1              | 1             | 0 keeps the material fixed, 1 adapts fully |
+| `source`    | `data-glass-source`    | element or selector | nearest stage | The canvas, image or video to sample       |
 
 ## Full documentation
 
@@ -163,12 +191,12 @@ The complete guide covers backdrop recipes (gradients, full-screen photos, video
 
 ## Repository layout
 
-| Path | What it is |
-| --- | --- |
-| `packages/glasstra` | The published npm package: engine, React component and stylesheet |
-| `apps/playground` | A Vite app for trying materials and backdrops live, with copyable code |
-| `.github/workflows` | CI on every push and pull request, and the release workflow |
-| `scripts` | Release helper that checks the git tag against the package version |
+| Path                | What it is                                                             |
+| ------------------- | ---------------------------------------------------------------------- |
+| `packages/glasstra` | The published npm package: engine, React component and stylesheet      |
+| `apps/playground`   | A Vite app for trying materials and backdrops live, with copyable code |
+| `.github/workflows` | CI on every push and pull request, and the release workflow            |
+| `scripts`           | Release helper that checks the git tag against the package version     |
 
 ## Development
 
