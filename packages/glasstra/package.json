@@ -1,6 +1,6 @@
 {
   "name": "glasstra",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Adaptive glass materials for existing web UI: backdrop-aware blur, tint, contrast and highlights.",
   "keywords": [
     "glassmorphism",
